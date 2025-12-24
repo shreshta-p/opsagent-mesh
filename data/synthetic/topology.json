@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {"id": "checkout", "type": "service"},
+    {"id": "payments", "type": "service"}, 
+    {"id": "inventory", "type": "service"},
+    {"id": "users", "type": "service"},
+    {"id": "notifications", "type": "service"},
+    {"id": "postgres", "type": "database"},
+    {"id": "redis", "type": "cache"}
+  ],
+  "edges": [
+    ["checkout", "payments"],
+    ["checkout", "inventory"], 
+    ["checkout", "users"],
+    ["checkout", "postgres"],
+    ["checkout", "redis"],
+    ["payments", "postgres"],
+    ["inventory", "postgres"],
+    ["users", "postgres"],
+    ["notifications", "users"]
+  ]
+}
